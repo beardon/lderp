@@ -5,6 +5,12 @@ the version-bump commits, not necessarily publication dates. Versions 2.2.2
 through 2.2.5 have Git tags; earlier versions are identified from
 `package.json`.
 
+## 3.0.1 - 2026-12-30
+
+### Fixed
+
+- Allow OpenLDAP fixture files under AppArmor in CI and report startup errors.
+
 ## 3.0.0 - 2026-12-30
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "name": "lderp",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Extensible LDAP client with specific support for Active Directory and eDirectory",
   "keywords": [
     "active directory",

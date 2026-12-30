@@ -31,4 +31,14 @@ jobs:
       - run: npm ci
       - run: sudo DEBIAN_FRONTEND=noninteractive apt-get update
       - run: sudo DEBIAN_FRONTEND=noninteractive apt-get install -y slapd ldap-utils
+      - name: Allow OpenLDAP fixture files under AppArmor
+        run: |
+          if sudo test -r /sys/kernel/security/apparmor/profiles &&
+             sudo grep -q '^/usr/sbin/slapd ' /sys/kernel/security/apparmor/profiles; then
+            printf '  owner /tmp/lderp-openldap.*/ r,\n  owner /tmp/lderp-openldap.*/** rwk,\n' |
+              sudo tee -a /etc/apparmor.d/local/usr.sbin.slapd > /dev/null
+            sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.slapd
+          fi
       - run: bash test/openldap.sh
+        env:
+          TMPDIR: /tmp
