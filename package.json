@@ -1,14 +1,7 @@
 {
   "name": "lderp",
-  "version": "2.2.5",
-  "publishConfig": {
-    "access": "public"
-  },
-  "description": "Extensible, promisified ldapjs with specific support for Active Directory and eDirectory",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/beardon/lderp.git"
-  },
+  "version": "3.0.0",
+  "description": "Extensible LDAP client with specific support for Active Directory and eDirectory",
   "keywords": [
     "active directory",
     "ad",
@@ -20,16 +13,72 @@
     "novell",
     "promise"
   ],
-  "author": "Aaron Bean <aaron.bean@beardon.com> (https://beardon.com)",
-  "license": "UNLICENSED",
+  "homepage": "https://github.com/beardon/lderp",
   "bugs": {
     "url": "https://github.com/beardon/lderp/issues"
   },
-  "homepage": "https://github.com/beardon/lderp",
-  "main": "./lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beardon/lderp.git"
+  },
+  "license": "MIT",
+  "author": "Aaron Bean <aaron.bean@beardon.com> (https://beardon.com)",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "files": [
+    "dist",
+    "API.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "MIGRATING.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && node -e \"require('fs').writeFileSync('dist/esm/package.json', '{\\\"type\\\":\\\"module\\\"}\\n')\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "lint": "eslint .",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test test/modules.test.cjs test/integration.test.cjs test/lint.test.cjs test/stream.test.cjs && tsc -p test/tsconfig.json",
+    "test:directory": "npm run build && node --test test/directory.test.cjs",
+    "test:openldap": "npm run build && node --test test/openldap.test.cjs",
+    "test:package": "npm run build && node --test test/package.test.cjs"
+  },
   "dependencies": {
-    "ldapjs-promise": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "ldapts": "^9.3.11",
     "lodash": "^4.18.1",
     "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@types/lodash": "^4.17.0",
+    "@types/luxon": "^3.7.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "ldapjs-promise": "^4.0.1",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

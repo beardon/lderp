@@ -1,0 +1,39 @@
+dn: dc=example,dc=com
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+dc: example
+o: Example
+
+dn: ou=people,dc=example,dc=com
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=one,ou=people,dc=example,dc=com
+objectClass: organizationalUnit
+ou: one
+
+dn: ou=two,ou=people,dc=example,dc=com
+objectClass: organizationalUnit
+ou: two
+
+dn: cn=unique,ou=one,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: unique
+sn: Unique
+jpegPhoto:: AP+A
+
+dn: cn=duplicate,ou=one,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: duplicate
+sn: One
+
+dn: cn=duplicate,ou=two,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: duplicate
+sn: Two
+
+dn: cn=TRUE,ou=one,ou=people,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: TRUE
+sn: Boolean-looking
